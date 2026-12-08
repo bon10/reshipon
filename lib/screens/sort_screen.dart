@@ -204,7 +204,7 @@ class _ItemCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         child: Container(
           width: 300,
-          constraints: const BoxConstraints(minHeight: 170),
+          height: 340,
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -296,6 +296,7 @@ class _Zone extends StatelessWidget {
       builder: (context, candidate, rejected) {
         final active = candidate.isNotEmpty;
         return GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: onAssign,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 120),

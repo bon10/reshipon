@@ -84,7 +84,7 @@ class _StartTab extends StatelessWidget {
               children: [
                 const Text('🧾', style: TextStyle(fontSize: 28)),
                 const SizedBox(width: 8),
-                Text('ポイ家計',
+                Text('レシポン',
                     style: Theme.of(context)
                         .textTheme
                         .headlineSmall

@@ -3,36 +3,41 @@ import UIKit
 import Vision
 
 @main
-@objc class AppDelegate: FlutterAppDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    // OCR 用 MethodChannel（Dart 側 OcrService と対になる）。
-    if let controller = window?.rootViewController as? FlutterViewController {
-      let channel = FlutterMethodChannel(
-        name: "poikakei/ocr",
-        binaryMessenger: controller.binaryMessenger)
-      channel.setMethodCallHandler { (call, result) in
-        guard call.method == "recognize" else {
-          result(FlutterMethodNotImplemented)
-          return
-        }
-        guard let args = call.arguments as? [String: Any],
-              let path = args["path"] as? String else {
-          result(FlutterError(code: "bad_args", message: "path required", details: nil))
-          return
-        }
-        AppDelegate.recognizeText(path: path, result: result)
-      }
-    }
-
-    GeneratedPluginRegistrant.register(with: self)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
-  /// Apple Vision framework で画像内の文字を認識し、
-  /// 各観測のテキストと正規化座標（原点=左上）を Flutter へ返す。
+  /// UIScene ライフサイクル下で、storyboard 由来の FlutterViewController の
+  /// エンジンが初期化された時点で呼ばれる。ここで生成済みプラグインと
+  /// OCR 用 MethodChannel を登録する（Flutter 3.38 の正式な移行手順）。
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    let registry = engineBridge.pluginRegistry
+    GeneratedPluginRegistrant.register(with: registry)
+
+    guard let registrar = registry.registrar(forPlugin: "ReshiponOcrPlugin") else { return }
+    let channel = FlutterMethodChannel(
+      name: "reshipon/ocr",
+      binaryMessenger: registrar.messenger())
+    channel.setMethodCallHandler { (call, result) in
+      guard call.method == "recognize" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      guard let args = call.arguments as? [String: Any],
+            let path = args["path"] as? String else {
+        result(FlutterError(code: "bad_args", message: "path required", details: nil))
+        return
+      }
+      AppDelegate.recognizeText(path: path, result: result)
+    }
+  }
+
+  /// Apple Vision framework で画像内の文字を認識し、各観測のテキストと
+  /// 正規化座標（原点=左上）を Flutter へ返す。
   static func recognizeText(path: String, result: @escaping FlutterResult) {
     guard let image = UIImage(contentsOfFile: path), let cgImage = image.cgImage else {
       DispatchQueue.main.async {
