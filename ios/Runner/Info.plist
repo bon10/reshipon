@@ -49,5 +49,26 @@
 	<string>レシートを撮影して明細を読み取るためにカメラを使用します。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>保存済みのレシート写真から明細を読み取るために写真ライブラリを使用します。</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneDelegateClassName</key>
+					<string>FlutterSceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 </dict>
 </plist>

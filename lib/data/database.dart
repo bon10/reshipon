@@ -14,7 +14,7 @@ class AppDatabase {
 
   Future<Database> _open() async {
     final dir = await getDatabasesPath();
-    final path = p.join(dir, 'poikakei.db');
+    final path = p.join(dir, 'reshipon.db');
     return openDatabase(path, version: 1, onCreate: _onCreate);
   }
 

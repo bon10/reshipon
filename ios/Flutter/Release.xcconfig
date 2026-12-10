@@ -1,2 +1,6 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
 #include "Generated.xcconfig"
+
+// Flutter 3.38.5 と Xcode 27 の lipo 非互換（複数アーキの -verify_arch が失敗する）を避けるため、
+// Apple Silicon ではシミュレータを arm64 単一にする。
+EXCLUDED_ARCHS[sdk=iphonesimulator*]=x86_64

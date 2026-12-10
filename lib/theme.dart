@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 const seedColor = Color(0xFFFF8A3D);
+const appBackground = Color(0xFFFFF8F2);
 
 ThemeData buildTheme() {
   final scheme = ColorScheme.fromSeed(
@@ -10,7 +11,7 @@ ThemeData buildTheme() {
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: const Color(0xFFFFF8F2),
+    scaffoldBackgroundColor: appBackground,
     appBarTheme: const AppBarTheme(
       centerTitle: true,
       backgroundColor: Colors.transparent,

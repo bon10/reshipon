@@ -21,7 +21,7 @@ class OcrLine {
 /// Vision は iOS 16 以降で日本語に対応し、オンデバイス・無料で動く。
 /// Android には未対応（iOS 先行のため）。
 class OcrService {
-  static const MethodChannel _channel = MethodChannel('poikakei/ocr');
+  static const MethodChannel _channel = MethodChannel('reshipon/ocr');
 
   /// [imagePath] の画像を認識し、観測の一覧を返す。
   /// ネイティブ側が未実装のプラットフォーム等では [MissingPluginException] 等を投げる。
